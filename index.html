@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио дизайнера</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.1)" d="M0,0 L100,0 L100,100 L0,100 Z" /><circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="80" cy="20" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="20" cy="80" r="3" fill="rgba(255,255,255,0.2)"/><circle cx="80" cy="80" r="3" fill="rgba(255,255,255,0.2)"/></svg>');
+            background-size: cover;
+            opacity: 0.5;
+        }
+        
+        /* Основные блоки */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .portfolio-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .portfolio-section h2 {
+            color: #6e48aa;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .portfolio-section p {
+            margin-bottom: 20px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item::after {
+            content: "Рассмотреть поближе";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(110, 72, 170, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        /* Футер */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        footer p {
+            margin: 0;
+        }
+        
+        .credits {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+		        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow: auto;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        .modal-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+        }
+        
+        .modal-image {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            animation: zoomIn 0.3s;
+        }
+        
+        @keyframes zoomIn {
+            from {transform: scale(0.9);}
+            to {transform: scale(1);}
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #f1f1f1;
+            font-size: 35px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #bbb;
+        }
+        
+        .caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.7);
+        }
+        #part-one {
+            display: grid;
+            grid-template-rows: auto auto auto auto; 
+            gap: 15px;
+            justify-content: start;
+            align-content: center;
+            }
+
+        #part-one h2 { margin-top: 20px; }
+        #part-one h2:first-child { margin-top: 0; }
+		#big-title {
+	        justify-self: start;
+	        align-self: start;
+			}
+		#maintext {
+		justify-self: start;
+		align-self: start;
+    </style>
+	<link rel="icon" href="images/icon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Мое портфолио</h1>
+            <p>Креативный дизайн с акцентом на пользовательский опыт и современные тренды</p>
+        </div>
+    </header>
+    
+    <div class="main-content">
+
+		    <div id="part-one">
+			    <div id="big-title">
+		            <h1>Кристина Тарасова</h1>
+			    </div>
+				<div id="maintext">
+		            <p>Как диджитал художник, я создаю уникальные иллюстрации и концепты персонажей, вдохновляясь мультфильмами и играми. 
+					Иногда я превращаю свои художественные идеи в физические формы, создавая мягкие игрушки. 
+					Кроме того, иногда занимаюсь программированием на Python. 
+					Я люблю эти три направления, находя вдохновение в каждом из них и создавая что-то новое!<p>
+			    </div>
+				<div id="big-title">
+		            <h1>Где меня можно найти?</h1>
+					<p> Вы можете написать мне в <a href="https://t.me/madcloudlet">Telegram</a> или во <a href="https://vk.com/madcloudlet">ВКонтакте</a>!<p>
+			    </div>
+            </div>
+        <section class="portfolio-section">
+            <h2>Графический дизайн</h2>
+            <p>Индивидуальные решения для брендинга, упаковки и полиграфии. Каждый проект — это уникальная история, рассказанная через визуальные образы.</p>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal('images/graf1.png', 'Фирменный бумажный стаканчик')"><img src="images/graf1.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/graf2.png', 'Фирменная упаковка')"><img src="images/graf2.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/graf3.png', 'Фирменная кружка с маскотом')"><img src="images/graf3.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            </div>
+        </section>
+        
+        <section class="portfolio-section">
+            <h2>Веб-дизайн</h2>
+            <p>Создаю удобные и привлекательные интерфейсы, которые помогают бизнесу достигать своих целей.</p>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal('images/site1.png', 'Сайт по продаже мягких игрушек ручной работы')"><img src="images/site1.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/site2.png', 'Сайт социальной рекламы')"><img src="images/site2.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/site3.png', 'Сайт по различным видам анимации')"><img src="images/site3.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            </div>
+        </section>
+        
+        <section class="portfolio-section">
+            <h2>Иллюстрации</h2>
+            <p>Ручная и цифровая графика для различных проектов — от издательского дела до рекламных кампаний.</p>
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal('images/art1.png', 'Иллюстрация')"><img src="images/art1.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/art2.png', 'Иллюстрация')"><img src="images/art2.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="gallery-item" onclick="openModal('images/art3.png', 'Иллюстрация')"><img src="images/art3.png" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Свяжитесь со мной для сотрудничества!</p>
+        <p class="credits">Сайт разработан с помощью DeepSeek за 1 час</p>
+		<p class="credits">Для возможности приближенного просмотра изображений использован JavaScript</p>
+		<p class="credits">Тарасова Кристина 5-МВ-4</p>
+		<p class="credits">2025</p>
+    </footer>
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="expandedImg" class="modal-image">
+            <div id="imgCaption" class="caption"></div>
+        </div>
+    </div>	
+    <script>
+        function openModal(src, alt) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("expandedImg");
+            const captionText = document.getElementById("imgCaption");
+            
+            modal.style.display = "block";
+            modalImg.src = src;
+            captionText.innerHTML = alt;
+            
+            document.body.style.overflow = "hidden"; // Отключаем скролл страницы  
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById("imageModal");
+            modal.style.display = "none";
+            document.body.style.overflow = "auto"; // Включаем скролл обратно  
+        }
+        
+        // Закрытие по ESC  
+            document.addEventListener('keydown', function(event) {
+                const modal = document.getElementById("imageModal");
+                if (event.key === "Escape" && modal.style.display === "block") {
+                    closeModal();
+                }
+            });
+		
+    </script>	
+	
+</body>
+</html>
